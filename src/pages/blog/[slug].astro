@@ -5,6 +5,7 @@ import FormattedDate from '@/components/FormattedDate.astro';
 import Prose from '@/components/Prose.astro';
 import Title from '@/components/Title.astro';
 import Comments from '@/components/Comments.svelte';
+import TableOfContents from '@/components/TableOfContents.astro';
 import Fa from 'svelte-fa';
 import {
   faCalendar,
@@ -34,7 +35,7 @@ const { data } = post;
 
 if (post.body === undefined) throw new Error('undefined post body');
 
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 
 const stats = readingTime(post.body);
 ---
@@ -77,6 +78,7 @@ const stats = readingTime(post.body);
     </div>
 
     <hr class="my-12 border-border" />
+    <TableOfContents {headings} />
     <Prose><Content components={{ img: Figure }} /></Prose>
     <hr class="my-12 border-border" />
 

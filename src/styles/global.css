@@ -172,6 +172,8 @@ html.dark pre.astro-code span {
 }
 
 pre.astro-code {
+  border-radius: 0;
+
   .line.highlighted {
     display: inline-block;
     width: 100%;

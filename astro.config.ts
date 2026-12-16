@@ -43,7 +43,6 @@ export default defineConfig({
           {
             target: '_blank',
             rel: ['noopener noreferer'],
-            content: { type: 'text', value: ' ↗' },
           },
         ],
       ],

@@ -1,0 +1,148 @@
+---
+title: End-of-Year Reflections
+description: Thoughts on programming, the impact of AI, and how I'm able to keep enjoying this hobby.
+tags: [thoughts]
+pubDate: 2026-12-18
+---
+
+Looks like I can never quite go about posting here on a regular basis.
+
+My 6th semester at uni is finally over, and 2026 is almost coming to an end as well. Personally, this year has been remarkably varied in terms of experiences, intensity (stress!), and knowledge gained. With it, there's a lot I'd like to unpack and talk about.
+
+Here is a brief overview of my 2026 in the academic side:
+
+- During the first half, among the classes my friends and I took on that semester was Software Engineering. Since we tend not to use AI as more than a one-off tool for university projects, this class finally forced us to do so. It gave us a somewhat more educated perspective on the use of AI in the industry as well, and got us to see how some of our peers would use AI in their workflows.
+- During the second half, two of my friends and I trained for and participated in the 2026 ICPC South America South Finals. Our training spanned about 3 to 4 months, during which we had both individual practice and group contest simulations. We managed to rank 6th in Peru and 15th across South America, a result which I am very grateful towards my team for.
+
+I worked as teaching assistant for our Computer Architecture class during the entire year as well, which proved itself a pleasant experience.
+
+![A screenshot of the author's Codeforces activity chart](@/assets/posts/end-of-year-reflections/cf_chart.png 'My Codeforces chart may help to illustrate what this second half of my year looked like.')
+
+All in all, this year, intense as it has been, has left me reflecting about the future and, particularly, my relation with Computer Science and programming. I have been into programming for a _long_ time, since years before I began my formal studies in CS. I have never doubted my passion for it. Still, it is clear that the field has picked up an unprecedented pace of change (even more so than back in 2020, when it seemed like a new JavaScript framework would drop every week) due to major developments in AI technology. With so much change going on and uncertainty about job opportunities in the future, I wanted to sit back for a moment and compile my thoughts about three key ideas that I have been pondering about lately:
+
+1. What it is that drives my passion for programming.
+2. My observations on what AI is doing to the field.
+3. How it is that I am still able to enjoy programming as both a hobby and an exercise.
+
+My main objective is for this article to serve both as an introspection exercise and, perhaps more importantly, as a reminder for myself in the future for the eventuality that I need one. In spite of my inexperience as both a writer and a programmer, I hope that this article has organized a considerable portion of my thoughts into a coherent ramble.
+
+## Why enjoy programming?
+
+I began learning to code at around age 10, mainly thanks to [Scratch], where I'd conjure up silly games and whatnot. At ages 12-13, I began toying around with the GameMaker Studio game engine, which had its own curly-brace language called GML. I recall once making a not-so-good Star Wars _shoot 'em up_ wannabe. By high school, I had gotten into developing Minecraft plugins with Java (though I never did learn the language formally at the time) and Terraria mods with C#. I also began participating in Eric Wastl's [Advent of Code], a tradition I continue to this day. By the time I entered university, I had attained an early-in-development interest for emulator development and low-level programming. I believe it was around that time that I wrote the [NES Pong] game I have on GitHub.
+
+![A screenshot of the Author's progress on Advent of Code 2020, showing 39 stars obtained.](@/assets/posts/end-of-year-reflections/aoc.png 'I have fond memories of participating in Advent of Code for the first time back in 2020.')
+
+As I think many other CS students or programmers can relate to, what got me hooked into programming was that it was _fun_ in some sense. Perhaps it initially had more to do with the _results_ (e.g. a videogame, a funny program), though I would eventually grow to enjoy the _act_ of programming in and of itself. I got into programming because it was a non-trivial activity --it required hours upon hours of learning and conscious dedication-- that produced results I could be proud of and show other people --"Hey, look at this cool plugin I made!"--. Perhaps most importantly, it was _rewarding_ both on a material and intellectual level. Much like a good hobby. And that is what programming really was for me: a hobby, and a very special one at that.
+
+Things somewhat changed when I began my university studies. No longer was programming _just_ a hobby: it would soon become my day-to-day more than it already was, and in ways I had not experienced before. After years of doing Advent of Code with a naive $O(n)$ priority queue implementation, I would finally learn what a binary heap was. As the story usually goes, classes and projects would get stressful at times. Still, I was fortunate enough for my passion to prove itself an invariant with respect to time. Moreover, the knowledge I was gaining --now within a formal framework--, would allow me to appreciate both programming and Computer Science as a whole from a more educated point of view. My safely-kept passion would motivate some new personal projects, such as a couple of [emulators][nessie] and a [logic simulator][logic-sim].
+
+That is my story. I believe that, by this point, I've managed to consolidate my thoughts on what it is that draws me so much to programming, though I had never written them down like this before.
+
+I enjoy programming because it allows me to _create_ things. It allows me to create something out of nothing but an editor, my keyboard, and whatever my brain can come up with. It allows me to make something I can call _my own_, of my own creation. The result matters, of course. It's fun to play a self-made videogame based on an original idea. It can be useful to have the capabilities to implement a tool I can use in my day-to-day life. Yet, I find the process of _creation_ itself inherently valuable, most times just as valuable as the end result. Perhaps not unlike how an artist possesses the ability to conjure up a myriad of worlds from a blank canvas and a brush, nor unlike how a writer may bring such worlds to life from a paper and a pen, the act of programming is my own tool --**my brush**-- with which I can bring a computer to life. It is my own tool of creation, and a most powerful one at that. I was never a great artist or writer and it might sound silly, but I believe this is an accurate analogy.
+
+Of course, if the programming-brush analogy is to hold, then programming, much like painting, must require _technique_ to be harnessed. And technique it does require, in the form of what we call "programming languages", "algorithms", "data structures", and similar concepts. After all, (for now ignoring the existence of LLMs) you can't simply go "Hey, computer, sort these numbers". It's more like this:
+
+```c
+size_t partition(int *arr, size_t n) { /* ... */ }
+
+void qsort(int *arr, size_t n) {
+    if (n <= 1) return;
+    size_t q = partition(arr, n);
+    qsort(arr, q);
+    qsort(arr + q + 1, n - 1 - q);
+}
+
+int main(void) {
+    int arr[] = {5, 4, 2, 7, 3};
+    qsort(arr, 5);
+    // ...
+}
+```
+
+Also, much like art, code itself [can be subject to beauty standards][good taste]. A great deal of my enjoyment in programming comes from building something that not only works, but is also "aesthetically pleasing" inside up to a certain (personal) standard. Not all functional code is made equal. To quote Knuth himself:
+
+> The process of preparing programs for a digital computer is especially attractive, not only because it can be economically and scientifically rewarding, but also because it can be an aesthetic experience much like composing poetry or music.
+>
+> -- Donald Knuth, _The Art of Computer Programming, Volume 1_
+
+As an aside, I hope that all I've just said convinces you that programming, as much as it is a scientific and engineering discipline, [_can also be art_][donut]. If not, surely Knuth would not have titled his book series like that, would he?
+
+![A photo of all volumes of Knuth's "The Art of Computer Programming" book series](@/assets/posts/end-of-year-reflections/taocp.jpg 'Checkmate. (Picture not mine.)')
+
+[scratch]: https://scratch.mit.edu/
+[userlogin]: https://www.spigotmc.org/resources/userlogin.80669/
+[advent of code]: https://adventofcode.com/
+[nes pong]: https://github.com/Grazen0/nes-pong
+[nessie]: https://github.com/Grazen0/nessie
+[logic-sim]: https://codeberg.org/Grazen0/logic-sim
+[donut]: https://www.a1k0n.net/2011/07/20/donut-math.html
+[good taste]: https://felipec.github.io/good-taste/parts/1.html
+
+## The elephant in the room
+
+If I have mostly avoided the topic of AI so far, it is because I wanted to reserve this section to talk about it.
+
+It would be unwise not to admit that AI has indeed been a cause of major disruption in many --if not most-- scientific fields and industries, both in theoretical and --especially-- practical areas. Computer Science is not the exception; it is probably one of the fields most affected by AI to date. Large projects are setting up [LLM-aware policies][rust-policy], opinions on what the "correct" extent of AI use is are [varied][torvalds], to say the least, and many open-source projects are being [affected][curl-bounty] [financially][tailwind-llms].
+
+One aspect that I can speak about from firsthand experience is its impact on education as an undergrad Computer Science student. I see many of my peers use AI, for example, to code assignments and entire class projects with medium to little knowledge about how the end result actually works --and, very occasionally, none at all--. This lack of knowledge is often caught during presentations, but measures against effortless AI-generated deliverables are often not enough.
+
+This sentiment of "Oh. Everyone is using AI, I suppose." has reached teachers as well, which is resulting in what is, in my opinion, a negative outcome: some classes now expect the use of LLMs to a questionable extent. Last semester, one class in particular significantly increased the scope of its main project: a scope so large that, to my judgment, virtually every student would be forced to rely on an LLM for much of the project without necessarily gaining the desired knowledge.
+
+Of course, AI may let students go further than before, but will most in this situation still retain basic, core knowledge? A lack of this essential low-level knowledge seems to be the norm. One of my teachers recently told me something similar to the following:
+
+> Of course, they can tell me that the CPU they designed has a branch predictor and that it predicts jumps, but what if I ask them about why they put an AND gate over there in the diagram? I want them to be able to answer that, too.
+
+I remain skeptical of the current integration of AI in the classroom.
+
+<details>
+  <summary>Other local observations</summary>
+
+Every day I see more and more students (both juniors and peers) _relying_ on AI more and more within their academic lives. Though it can present benefits, I worry more about its detriments.
+
+In the class I was a TA of, an alarming majority of homework and project submissions showed evident, heavy use of AI both for writing both code and reports. This would not be a problem had it not prevented the students from understanding their work. This did _not_ become the case, though, as proved by personal interactions with them and exam grades. A similar scenario occurs in other classes too, as I've been told.
+
+I find it truly heartbreaking that I can no longer, in good faith, assume that a submission from a student was made with effort by themself, not simply some one-shot-prompted output of an LLM.
+
+Furthermore, even in an arguably more productive use case, I believe that using AI as an "aid" for learning causes more harm than good to the learner more often than not. I mean this specifically about _learning_; LLMs can be very useful to _practice_ existing knowledge instead. I have seen a in my experience as a TA the following story:
+
+1. A student uses AI to learn and try to understand a new concept or idea from class, relying _only_ on the AI to explain everything and answer every question.
+2. Said student ends their study session satisfied and confident in their newfound knowledge.
+3. Next week, said student flunks an exam where said theory was to be experimented (or "toyed") with, even if a little; not just regurgitated.
+
+My point is that **AI hinders learning itself** in a way that may not be so evident in practice. It deprives the student of "meta-learning" (or so I call it): _learning how to learn_. I argue that this is a _critical_ skill that is often overlooked. It is not the same to learn from the teacher's static, boring slide (though quality may vary wildly) than to learn from an AI that can phrase every sentence just the right way to make it click immediately in the student's mind. It is within the former medium that the student gets to learn not only the topic at hand, but also --consciously or not-- how to approach further learning in the long run. AI spoon-feeds learning, essentially.
+
+_Meta-learning_ may not need to be a conscious skill, but I argue that the friction created by learning "the old way" is indeed necessary to develop it. It all really comes down to that one old saying: "No pain, no gain".
+
+</details>
+
+On the other hand, it is also relevant to talk about AI in the software industry. I cannot yet discuss this with enough confidence due to a lack of firsthand experience (aka I need to get a job), but I _can_ at least talk about what I can see as an undergrad. Though the extent to which AI is used at software jobs seems to vary between companies and the kind of work, the general trend appears to heavily prioritize leveraging AI for ultra-fast shipping at the expense of thought and quality, to the benefit of some and the detriment of others. It seems like, in many places, the software job has been reduced to prompting and checking an LLM's output.
+
+I believe that, if current trends continue, we will see a general decrease in software quality that _will_ ultimately be visible to most users. Buggy interfaces, little to no thought put into UI design, and lots of vulnerabilities ready to be exploited --all things indeed already a reality, but which I believe would proliferate much further than they should--. I do only make this prediction from an inexperienced point of view; time will tell.
+
+[torvalds]: https://arstechnica.com/ai/2026/07/linus-torvalds-to-critics-of-ai-coding-in-linux-fork-it-or-just-walk-away/
+[rust-policy]: https://blog.rust-lang.org/inside-rust/2026/08/05/rust-langrust-is-adopting-an-llm-policy/
+[curl-bounty]: https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/
+[tailwind-llms]: https://github.com/tailwindlabs/tailwindcss.com/pull/2388#issuecomment-3717222957
+
+## Enjoyment in the midst of all
+
+A natural question comes up: "What's the point of it all now?". I usually keep occupied with university work, so vacations are a good time to finally ponder.
+
+It definitely depends on the person. Not everyone is into programming or Computer Science for the same reasons, after all.
+
+I, for one, enjoy coding _by hand_ (as much as I [dislike][by hand] this term) and the process of creation itself. This is something AI can never take away, fortunately. I have been programming for fun since the very beginning. That _is_ how I began, after all. In the midst of all that one can go about doing related to Computer Science, I think it's just fun to grab the keyboard and cook something up from an empty `.c` file and knowledge. This activity --what one may call recreational programming-- in all ways a _hobby_, and perhaps it is suited to remain that way. As a recent example, I recently wrote a yet work-in-progress [Minesweeper game][mines] for the terminal, which I have found entertaining to both build and play.
+
+Another activity that has allowed me to keep enjoying my career has been _competitive programming_. As I briefly mentioned at the beginning, two friends and I formed a team and participated in the 2026 ICPC South America regional contest, for which we trained for months on end during the second half of the year. We practiced both individually and in group, learning new topics and simulating ICPC-style contests available in Codeforces. Personally, I have found competitive programming very enjoyable: it is quite the way to put my career into a competitive sport --something I had not experienced since I left fencing in early 2024--, and one I --all three of us-- could excel at given enough effort. Competitive programming has also left me with a lesson or two on handling expectations and pressure. Though AI may be ending the "LeetCode era" of software interviews, it cannot end a sport done for fun.
+
+Critically, both of these activities rely on something: _having time_. Time cannot be taken for granted. Not everyone has time, and no one will _forever_ have time. This has already been a problem for me, as during multiple periods I have been unable to focus on my own personal projects due to university work and projects, especially around midterms and finals. I have recently begun to look for internships as well (hire me!) due to getting closer and closer to my graduation, so entering the workforce is indeed on the horizon. The future may not leave me with much time to indulge in my own recreational programming activities. Time will have to tell, but I must have faith and do my best to keep my hobbies alive.
+
+One thing I wonder is whether having prior knowledge about the impact of AI back in 2020 would have deterred me from getting into CS. I'm inclined to believe that this would _not_ have been the case. I am fortunate enough to be able to still enjoy programming despite everything, so far. Though, could my past-self have foreseen this somewhat optimistic outcome? I'm not sure.
+
+Still, it is not unlikely that, had this whole AI situation turned out differently (or not happened at all), I would be enjoying my career even more. In any case, however, I still am glad I chose to pursue Computer Science, and plan to keep going no matter what. This resolve is one I must treasure.
+
+Maybe I should get back to playing piano sometime.
+
+![A screenshot of the author's cat.](@/assets/posts/end-of-year-reflections/cat.jpg 'Congrats, you made it to my cat!')
+
+[mines]: https://github.com/Grazen0/mines
+[by hand]: https://www.youtube.com/watch?v=ovNL3A5rVhA

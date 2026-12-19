@@ -40,7 +40,7 @@ const { Content, headings } = await render(post);
 const stats = readingTime(post.body);
 ---
 
-<RootLayout title={data.title}>
+<RootLayout title={data.title} description={data.description}>
   <Main>
     <div class="mb-8">
       <Title class="mb-4">{data.title}</Title>

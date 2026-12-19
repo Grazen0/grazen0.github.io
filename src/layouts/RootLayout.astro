@@ -1,16 +1,15 @@
 ---
-import { SITE_TITLE, SITE_DESCRIPTION } from '@/consts';
+import { SITE_DESCRIPTION } from '@/consts';
 import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
 import BaseHead from '@/components/BaseHead.astro';
 
 interface Props {
-  title?: string;
+  title: string;
   description?: string;
 }
 
-const { title = SITE_TITLE, description = SITE_DESCRIPTION }: Props =
-  Astro.props;
+const { title, description = SITE_DESCRIPTION }: Props = Astro.props;
 ---
 
 <script is:inline>

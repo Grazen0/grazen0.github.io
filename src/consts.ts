@@ -1,5 +1,6 @@
-export const SITE_TITLE = 'Grazen';
+export const SITE_TITLE = 'grazen.xyz';
 export const SITE_DESCRIPTION = 'A cool website on the internet.';
+export const SITE_COLOR = '#7E9CD8';
 export const REPO = 'Grazen0/grazen0.github.io';
 export const REPO_URL = `https://github.com/${REPO}`;
 

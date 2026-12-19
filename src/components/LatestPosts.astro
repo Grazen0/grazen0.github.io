@@ -1,0 +1,22 @@
+---
+import PostCard from './PostCard.astro';
+import type { Post } from '@/posts';
+
+interface Props {
+  latestPosts: Post[];
+}
+
+const { latestPosts } = Astro.props;
+---
+
+<ol class="not-prose grid grid-cols-2 gap-5">
+  {
+    latestPosts.map((post, i) => (
+      <PostCard
+        post={post}
+        showDescription={i == 0}
+        class:list={['font-commit-mono text-left', i == 0 && 'col-span-2']}
+      />
+    ))
+  }
+</ol>

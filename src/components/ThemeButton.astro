@@ -1,6 +1,5 @@
 ---
-import { faSun, faMoon } from '@fortawesome/free-solid-svg-icons';
-import Fa from 'svelte-fa';
+import { Icon } from 'astro-icon/components';
 ---
 
 <script>
@@ -15,6 +14,6 @@ import Fa from 'svelte-fa';
 </script>
 
 <button class="cursor-pointer text-fg-muted" data-theme-button>
-  <Fa icon={faMoon} class="dark:hidden" />
-  <Fa icon={faSun} class="not-dark:hidden" />
+  <Icon name="fa7-solid:moon" class="dark:hidden" />
+  <Icon name="fa7-solid:sun" class="not-dark:hidden" />
 </button>

@@ -1,11 +1,5 @@
 ---
-import {
-  faBluesky,
-  faDiscord,
-  faGithub,
-  faTwitter,
-} from '@fortawesome/free-brands-svg-icons';
-import Fa from 'svelte-fa';
+import { Icon } from 'astro-icon/components';
 import Main from '@/components/Main.astro';
 import Prose from '@/components/Prose.astro';
 import Title from '@/components/Title.astro';
@@ -16,22 +10,22 @@ const links = [
   {
     label: 'Discord',
     to: 'https://discord.com/users/857769260604588052',
-    icon: faDiscord,
+    icon: 'fa7-brands:discord',
   },
   {
     label: 'GitHub',
     to: 'https://github.com/Grazen0',
-    icon: faGithub,
+    icon: 'fa7-brands:github',
   },
   {
     label: 'Twitter / X',
     to: 'https://x.com/Grazen0',
-    icon: faTwitter,
+    icon: 'fa7-brands:twitter',
   },
   {
     label: 'BlueSky',
     to: 'https://bsky.app/profile/grazen0.bsky.social',
-    icon: faBluesky,
+    icon: 'fa7-brands:bluesky',
   },
 ] as const;
 ---
@@ -51,7 +45,7 @@ const links = [
                 href={link.to}
                 class="inline-flex items-center gap-x-2"
               >
-                <Fa icon={link.icon} />
+                <Icon name={link.icon} />
                 {link.label}
               </ExternalLink>
             </li>

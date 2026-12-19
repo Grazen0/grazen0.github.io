@@ -2,8 +2,7 @@
 import RootLayout from '@/layouts/RootLayout.astro';
 import Title from '@/components/Title.astro';
 import Main from '@/components/Main.astro';
-import { faGhost, faLeftLong, faHome } from '@fortawesome/free-solid-svg-icons';
-import Fa from 'svelte-fa';
+import { Icon } from 'astro-icon/components';
 ---
 
 <script>
@@ -18,7 +17,7 @@ import Fa from 'svelte-fa';
   <Main>
     <Title>Page Not Found</Title>
     <div class="text-center mb-8">
-      <Fa icon={faGhost} class="text-5xl inline" />
+      <Icon name="fa7-solid:ghost" class="text-5xl inline" />
     </div>
     <p class="text-center mb-8">Maybe you misspelled something?</p>
 
@@ -27,14 +26,14 @@ import Fa from 'svelte-fa';
         class="hover:text-fg flex cursor-pointer items-center gap-x-2"
         data-back-button
       >
-        <Fa icon={faLeftLong} />
+        <Icon name="fa7-solid:left-long" />
         <span>Back</span>
       </button>
       <a
         href="/"
         class="hover:text-fg flex cursor-pointer items-center gap-x-2"
       >
-        <Fa icon={faHome} />
+        <Icon name="fa7-solid:home" />
         <span>Home</span>
       </a>
     </div>

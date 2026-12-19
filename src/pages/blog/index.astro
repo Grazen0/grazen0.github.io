@@ -1,6 +1,5 @@
 ---
-import Fa from 'svelte-fa';
-import { faRssSquare } from '@fortawesome/free-solid-svg-icons';
+import { Icon } from 'astro-icon/components';
 import RootLayout from '@/layouts/RootLayout.astro';
 import ExternalLink from '@/components/ExternalLink.astro';
 import Main from '@/components/Main.astro';
@@ -20,7 +19,7 @@ const posts = (await getVisiblePosts()).sort(comparePosts);
         href="/blog/feed.xml"
         class="inline-flex items-center gap-x-2 text-fg-link underline"
       >
-        <Fa icon={faRssSquare} />
+        <Icon name="fa7-solid:rss-square" />
         <span>feed.xml</span>
       </ExternalLink>
     </div>

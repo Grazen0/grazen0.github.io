@@ -171,6 +171,13 @@ html.dark pre.astro-code span {
   text-decoration: var(--shiki-dark-text-decoration);
 }
 
+/* Scale up to match Iconify's Font Awesome 7 to Font Awesome's native 1em icon height. */
+svg[data-icon] {
+  width: auto;
+  height: 1.25em;
+  vertical-align: -0.125em;
+}
+
 pre.astro-code {
   border-radius: 0;
 

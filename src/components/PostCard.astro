@@ -1,6 +1,5 @@
 ---
-import Fa from 'svelte-fa';
-import { faCalendar, faPencil } from '@fortawesome/free-solid-svg-icons';
+import { Icon } from 'astro-icon/components';
 import FormattedDate from './FormattedDate.astro';
 import type { Post } from '@/posts';
 
@@ -13,7 +12,7 @@ const { post } = Astro.props;
 
 <li class="border-border hover:border-fg-muted border hover:no-underline">
   <a href={`/blog/${post.id}`} class="block px-6 py-5">
-    <h2 class="mb-2 text-xl font-semibold">{post.data.title}</h2>
+    <h2 class="mb-3 text-xl font-semibold">{post.data.title}</h2>
     <p class="mb-4">{post.data.description}</p>
 
     <div class="inline-flex gap-x-4 gap-y-3 text-sm not-sm:flex-col">
@@ -21,12 +20,12 @@ const { post } = Astro.props;
         {
           post.data.pubDate ? (
             <>
-              <Fa icon={faCalendar} class="text-fg-muted" />
+              <Icon name="fa7-solid:calendar" class="text-fg-muted" />
               <FormattedDate class="text-fg-muted" date={post.data.pubDate} />
             </>
           ) : (
             <>
-              <Fa icon={faPencil} class="text-fg-muted" />
+              <Icon name="fa7-solid:pencil" class="text-fg-muted" />
               <span class="text-fg-muted">Draft</span>
             </>
           )

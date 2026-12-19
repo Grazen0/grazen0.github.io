@@ -7,6 +7,7 @@ import {
   transformerRenderIndentGuides,
 } from '@shikijs/transformers';
 import tailwindcss from '@tailwindcss/vite';
+import icon from 'astro-icon';
 import { defineConfig, fontProviders } from 'astro/config';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeExternalLinks from 'rehype-external-links';
@@ -17,7 +18,7 @@ import remarkMath from 'remark-math';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://grazen.xyz',
-  integrations: [mdx(), sitemap(), svelte()],
+  integrations: [mdx(), sitemap(), svelte(), icon()],
   vite: {
     plugins: [tailwindcss()],
   },

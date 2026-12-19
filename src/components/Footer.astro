@@ -1,6 +1,5 @@
 ---
-import Fa from 'svelte-fa';
-import { faGithub } from '@fortawesome/free-brands-svg-icons';
+import { Icon } from 'astro-icon/components';
 import { REPO_URL } from '@/consts';
 import ExternalLink from './ExternalLink.astro';
 
@@ -13,7 +12,7 @@ const today = new Date();
       href={REPO_URL}
       class="inline-flex items-center gap-x-2 hover:underline"
     >
-      <Fa icon={faGithub} />
+      <Icon name="fa7-brands:github" />
       source
     </ExternalLink>
   </small>

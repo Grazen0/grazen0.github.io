@@ -6,14 +6,7 @@ import Prose from '@/components/Prose.astro';
 import Title from '@/components/Title.astro';
 import Comments from '@/components/Comments.svelte';
 import TableOfContents from '@/components/TableOfContents.astro';
-import Fa from 'svelte-fa';
-import {
-  faCalendar,
-  faPencil,
-  faClock,
-  faRssSquare,
-  faLeftLong,
-} from '@fortawesome/free-solid-svg-icons';
+import { Icon } from 'astro-icon/components';
 import RootLayout from '@/layouts/RootLayout.astro';
 import readingTime from 'reading-time';
 import { getVisiblePosts } from '@/posts';
@@ -51,18 +44,18 @@ const stats = readingTime(post.body);
         {
           data.pubDate ? (
             <>
-              <Fa icon={faCalendar} />
+              <Icon name="fa7-solid:calendar" />
               <FormattedDate date={data.pubDate} />
             </>
           ) : (
             <>
-              <Fa icon={faPencil} />
+              <Icon name="fa7-solid:pencil" />
               <span>Draft</span>
             </>
           )
         }
         <span class="mx-1">&mdash;</span>
-        <Fa icon={faClock} />
+        <Icon name="fa7-solid:clock" />
         {stats.text}
       </div>
 
@@ -87,7 +80,7 @@ const stats = readingTime(post.body);
         href="/blog"
         class="hover:text-fg flex cursor-pointer items-center gap-x-2"
       >
-        <Fa icon={faLeftLong} />
+        <Icon name="fa7-solid:left-long" />
         <span>All posts</span>
       </a>
       <a
@@ -96,7 +89,7 @@ const stats = readingTime(post.body);
         rel="noopener noreferrer"
         class="hover:text-fg flex cursor-pointer items-center gap-x-2"
       >
-        <Fa icon={faRssSquare} />
+        <Icon name="fa7-solid:rss-square" />
         <span>feed.xml</span>
       </a>
     </div>

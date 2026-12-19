@@ -16,6 +16,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const { title, description, image = FallbackImage } = Astro.props;
 ---
 
+<!-- Plausible analytics -->
+<script>
+  import { init } from '@plausible-analytics/tracker';
+
+  init({
+    domain: 'grazen.xyz',
+    endpoint: 'https://plausible.grazen.xyz/api/event',
+    outboundLinks: true,
+    fileDownloads: true,
+  });
+</script>
+
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
